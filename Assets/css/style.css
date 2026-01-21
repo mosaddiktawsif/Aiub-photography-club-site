@@ -10,13 +10,20 @@
 }
 
 * { box-sizing: border-box; }
+html {
+    height: 100%;
+}
 body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     background: var(--bg);
     color: #1f2d3d;
     line-height: 1.5;
-    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -27,16 +34,54 @@ nav {
     display: flex;
     align-items: center;
     gap: 12px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 nav a { color: white; text-decoration: none; font-weight: 600; margin-right: 16px; padding: 6px 10px; border-radius: 4px; }
 nav a:hover { background: rgba(255,255,255,0.06); }
 nav .brand { font-weight: 800; margin-right: auto; }
 nav .nav-right { margin-left: auto; }
 
+.banner {
+    width: 100%;
+    height: 900px;
+    background: url("../uploads/AIUBPC.jpg") center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-.container { max-width: 980px; margin: 26px auto; padding: 0 16px; }
+.banner-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.banner-title {
+    position: relative;
+    z-index: 10;
+    font-size: 48px;
+    color: white;
+    margin: 0;
+    padding: 20px;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 800;
+}
+
+main {
+    flex: 1;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 26px 16px; width: 100%; }
 .h-wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
-h1 { margin: 0; font-size: 26px; color: #073b57; }
+h1 { margin: 30px; 
+     font-size: 26px;
+     color: #00a6ff;
+     text-align: center;}
 h2 { margin: 0 0 10px; color: #0b3a5a; }
 
 
@@ -85,6 +130,18 @@ th { background:#f2f9ff; }
 
 
 .small { font-size:13px; color:var(--muted); }
+
+
+footer {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 20px 18px;
+    text-align: center;
+    width: 100%;
+    margin-top: auto;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+}
 
 
 @media (max-width:640px) {

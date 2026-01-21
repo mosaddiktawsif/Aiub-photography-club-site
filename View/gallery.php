@@ -7,9 +7,24 @@ $admin = !empty($_SESSION['admin_logged_in']);
 <html>
 <head>
     <title>Gallery - AIUB Photography Club</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../Assets/css/style.css">
 </head>
 <body>
+    <nav>
+        <a href="../index.php">HOME</a>
+        <a href="blog_list.php">BLOG</a>
+        <a href="notice_list.php">NOTICE BOARD</a>
+        <a href="gallery.php">GALLERY</a>
+        <a href="results.php">RESULTS</a>
+        <?php if (!empty($_SESSION['admin_logged_in'])): ?>
+        <a href="dashboard.php">DASHBOARD</a>
+        <a href="../Controller/Logout.php">LOGOUT</a>
+        <span style="margin-left:auto; color:white; font-weight:bold;">Welcome, <?php echo htmlspecialchars($_SESSION['admin_username']); ?>!</span>
+        <?php else: ?>
+        <a href="login.php">ADMIN LOGIN</a>
+        <?php endif; ?>
+    </nav>
+
     <div class="container">
         <div class="h-wrap">
             <h1>Gallery</h1>
@@ -44,5 +59,10 @@ $admin = !empty($_SESSION['admin_logged_in']);
             ?>
         </div>
     </div>
+
+    <footer>
+        <p>All rights reserved by AIUBPC 2026. Contact: 01854056655</p>
+    </footer>
+
 </body>
 </html>
