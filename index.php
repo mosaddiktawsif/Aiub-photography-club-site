@@ -1,51 +1,77 @@
 <?php
-session_start();
+require_once __DIR__ . '/Controllers/bootstrap.php';
+$pageTitle = 'Home';
+$nav = 'home';
+$notices = notices_latest(3);
+$blogs   = blogs_latest(3);
+$open    = exhibitions_open();
+$gallery = gallery_latest(6);
+include VIEW_PATH . '/partials/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIUB Photography Club</title>
-    <link rel="stylesheet" href="assets/style.css"> 
-</head>
-<body>
+<section class="hero">
+  <h1>Capture. Share. Exhibit.</h1>
+  <p>The home of AIUB's photographers — submit your work to exhibitions, tell stories in pictures and follow club news.</p>
+  <div class="hero-actions">
+    <?php if (current_user()): ?>
+      <a class="btn" href="<?= url('Views/submit_photo.php') ?>">Submit a photo</a>
+      <a class="btn btn-ghost" href="<?= url('Views/dashboard.php') ?>">My dashboard</a>
+    <?php else: ?>
+      <a class="btn" href="<?= url('Views/register.php') ?>">Join the club</a>
+      <a class="btn btn-ghost" href="<?= url('Views/gallery.php') ?>">Browse the gallery</a>
+    <?php endif; ?>
+  </div>
+</section>
 
-<nav class="navbar">
-    <div class="nav-brand">AIUB Photography Club</div>
-    <div class="nav-links">
-        <?php if(isset($_SESSION['user_id'])): ?>
-            <span>User #<?php echo $_SESSION['user_id']; ?></span>
-            <a href="views/submission_form.php">Submit Photo</a>
-            <a href="views/photo_story_form.php">Photo Story</a>
-            <a href="views/history.php">My History</a>
-        <?php else: ?>
-            <a href="#">Login</a>
-        <?php endif; ?>
+<section class="section">
+  <div class="section-head"><h2>Open exhibitions</h2></div>
+  <?php if (!$open): ?>
+    <p class="muted">No exhibition is open for submissions right now. Check the notice board for updates.</p>
+  <?php else: ?>
+    <div class="grid grid-3">
+      <?php foreach ($open as $e): ?>
+        <article class="card">
+          <span class="chip"><?= e($e['type']) ?> · <?= e($e['category']) ?></span>
+          <h3><?= e($e['title']) ?></h3>
+          <p class="muted"><?= e(excerpt((string) $e['description'], 120)) ?></p>
+          <p class="small">Deadline: <strong><?= fmt_date($e['deadline']) ?></strong></p>
+        </article>
+      <?php endforeach; ?>
     </div>
-</nav>
+  <?php endif; ?>
+</section>
 
-<div class="container" style="text-align: center; margin-top: 80px;">
-    
-    <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Welcome to AIUB Photography Club</h1>
-    <p style="font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto 30px auto;">
-        Join the community where art meets lens. Share your perspective, participate in exhibitions, and tell your story through light and shadow.
-    </p>
-
-    <div style="margin-bottom: 50px;">
-        <a href="views/submission_form.php" class="btn btn-green" style="padding: 15px 30px; font-size: 1.1rem;">Submit Your Best Shot</a>
-        <br><br>
-        <a href="views/history.php" class="btn" style="background-color: #7f8c8d;">View Gallery / History</a>
+<section class="section">
+  <div class="section-head"><h2>Latest from the gallery</h2><a href="<?= url('Views/gallery.php') ?>">View all →</a></div>
+  <?php if (!$gallery): ?>
+    <p class="muted">Selected photos will appear here once admins accept submissions.</p>
+  <?php else: ?>
+    <div class="gallery">
+      <?php foreach ($gallery as $g): ?>
+        <figure class="tile">
+          <a href="<?= e(upload_url($g['image_path'])) ?>" data-lightbox="<?= e($g['title'] . ' — ' . $g['photographer']) ?>">
+            <img src="<?= e(upload_url($g['thumb_path'])) ?>" alt="<?= e($g['title']) ?>" loading="lazy">
+          </a>
+          <figcaption><strong><?= e($g['title']) ?></strong><span><?= e($g['category']) ?> · <?= e($g['photographer']) ?></span></figcaption>
+        </figure>
+      <?php endforeach; ?>
     </div>
+  <?php endif; ?>
+</section>
 
-    <div style="border-top: 1px solid #eee; padding-top: 30px; margin-top: 50px;">
-        <h3 style="color: #2c3e50; font-size: 1.1rem;">The official platform for showcasing your creativity.</h3>
-        <p style="margin-top: 30px; font-size: 0.85rem; color: #999;">
-            © 2026 AIUB Photography Club. All rights reserved.
-        </p>
-    </div>
-
+<div class="grid grid-2">
+  <section class="section">
+    <div class="section-head"><h2>Notice board</h2><a href="<?= url('Views/notices.php') ?>">All notices →</a></div>
+    <?php foreach ($notices as $n): ?>
+      <article class="card card-tight"><h3><?= e($n['title']) ?></h3>
+        <p class="small muted"><?= fmt_date($n['created_at']) ?></p><p><?= e(excerpt($n['body'], 140)) ?></p></article>
+    <?php endforeach; if (!$notices) echo '<p class="muted">No notices yet.</p>'; ?>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>From the blog</h2><a href="<?= url('Views/blog.php') ?>">All posts →</a></div>
+    <?php foreach ($blogs as $b): ?>
+      <article class="card card-tight"><h3><a href="<?= url('Views/blog_post.php?id=' . (int) $b['id']) ?>"><?= e($b['title']) ?></a></h3>
+        <p class="small muted"><?= fmt_date($b['created_at']) ?></p><p><?= e(excerpt($b['content'], 140)) ?></p></article>
+    <?php endforeach; if (!$blogs) echo '<p class="muted">No posts yet.</p>'; ?>
+  </section>
 </div>
-
-</body>
-</html>
+<?php include VIEW_PATH . '/partials/footer.php'; ?>

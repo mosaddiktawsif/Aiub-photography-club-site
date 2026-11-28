@@ -1,0 +1,12 @@
+Options -Indexes
+# Allow multi-photo story uploads (10 x 5 MB) when PHP runs as an Apache module (XAMPP default)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 8M
+  php_value post_max_size 64M
+  php_value max_file_uploads 20
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 8M
+  php_value post_max_size 64M
+  php_value max_file_uploads 20
+</IfModule>

@@ -1,0 +1,5 @@
+uploads/photos/*
+uploads/thumbs/*
+uploads/blog/*
+!uploads/*/.gitkeep
+storage/mail.log
